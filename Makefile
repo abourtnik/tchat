@@ -16,7 +16,7 @@ reset: ## Reset database and run seeders
 start: ## Start dev server
 	docker compose -p tchat up -d
 	@echo "\nDevelopment servers launched !\n"
-	@echo "🌏  Web: http://localhost:8080"
+	@echo "🌏 Web: http://localhost:8080"
 
 stop: ## Stop dev server
 	docker compose -p tchat down
@@ -31,7 +31,7 @@ update: ## Update application
 
 install: ## Install application
 	cp .env.example .env
-	docker compose up -d
+	docker compose -p tchat up -d
 	docker exec -it php_container composer install
 	docker exec -it php_container php artisan key:generate
 	docker exec -it php_container touch database/database.sqlite
