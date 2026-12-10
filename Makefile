@@ -1,4 +1,4 @@
-.PHONY: help, connect, bun, reset, start, stop, optimize, update, install, deploy, test, logs, lint, helpers
+.PHONY: help, connect, bun, reset, start, stop, optimize, update, install, deploy, test, logs, lint, format, helpers
 .DEFAULT_GOAL=help
 
 help: ## Show help options
@@ -56,6 +56,9 @@ logs: ## See last logs
 
 lint: ## Execute Larastan
 	docker exec -it php_container ./vendor/bin/phpstan analyse --memory-limit=2G
+
+format: ## Execute Laravel Pint
+	docker exec -it php_container ./vendor/bin/pint
 
 helpers: ## Generate Helpers
 	docker exec -it php_container php artisan ide-helper:generate

@@ -19,7 +19,7 @@ class MessageDeleted implements ShouldBroadcastNow
      */
     public function __construct(
         public Message $message,
-    ){}
+    ) {}
 
     /**
      * Get the channels the event should broadcast on.

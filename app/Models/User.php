@@ -47,18 +47,18 @@ class User extends Authenticatable
         ];
     }
 
-    public function messages() : HasMany {
+    public function messages(): HasMany
+    {
         return $this->hasMany(Message::class);
     }
 
     protected function json(): Attribute
     {
         return Attribute::make(
-            get: fn () =>
-            collect([
+            get: fn () => collect([
                 'id' => $this->id,
                 'username' => $this->username,
-                'avatar' => $this->avatar
+                'avatar' => $this->avatar,
             ])->toJson()
         );
     }
@@ -66,7 +66,7 @@ class User extends Authenticatable
     protected function avatar(): Attribute
     {
         return Attribute::make(
-            get: fn () => "https://api.dicebear.com/9.x/avataaars/svg?backgroundColor=b6e3f4,c0aede,d1d4f9&backgroundType=solid&seed=" .$this->id
+            get: fn () => 'https://api.dicebear.com/9.x/avataaars/svg?backgroundColor=b6e3f4,c0aede,d1d4f9&backgroundType=solid&seed='.$this->id
         );
     }
 

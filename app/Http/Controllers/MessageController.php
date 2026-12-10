@@ -7,12 +7,12 @@ use App\Events\NewMessage;
 use App\Http\Requests\StoreMessageRequest;
 use App\Http\Resources\MessageResource;
 use App\Models\Message;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\ResourceCollection;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -33,7 +33,7 @@ class MessageController extends Controller
             return Message::query()->count();
         });
 
-        return (
+        return
             MessageResource::collection(
                 Message::query()
                     ->select('*')
@@ -42,12 +42,11 @@ class MessageController extends Controller
                     ->with('user')
                     ->get()
             )->additional([
-                'next_page' => $page * $perPage < $count ? $page + 1 : null
-            ])
-        );
+                'next_page' => $page * $perPage < $count ? $page + 1 : null,
+            ]);
     }
 
-    public function send(StoreMessageRequest $request) : MessageResource
+    public function send(StoreMessageRequest $request): MessageResource
     {
         $validated = $request->safe()
             ->merge(['user_id' => Auth::id()])
@@ -60,12 +59,12 @@ class MessageController extends Controller
 
         Cache::forget('messages.count');
 
-        RateLimiter::increment('send-message:'. Auth::id());
+        RateLimiter::increment('send-message:'.Auth::id());
 
         return new MessageResource($message);
     }
 
-    public function delete(Message $message) : Response
+    public function delete(Message $message): Response
     {
         if ($message->file) {
             Storage::disk('public')->delete($message->file);
@@ -78,7 +77,7 @@ class MessageController extends Controller
         return response()->noContent();
     }
 
-    private function storeFile (StoreMessageRequest $request) : array
+    private function storeFile(StoreMessageRequest $request): array
     {
         $file = $request->file('file');
 

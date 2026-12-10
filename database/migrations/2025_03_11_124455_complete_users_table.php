@@ -26,7 +26,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-           $table->dropColumn(['banned_at', 'last_login_at', 'last_login_ip', 'connected', 'user_agent']);
+            $table->dropColumn(['banned_at', 'last_login_at', 'last_login_ip', 'connected', 'user_agent']);
         });
     }
 };

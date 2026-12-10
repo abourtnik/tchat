@@ -36,7 +36,7 @@ class MessageResource extends JsonResource
                 'file_type' => $this->file_type,
                 'file_size' => $this->file_size,
                 'file_original_name' => Str::limit($this->file_original_name, 50),
-            ])
+            ]),
         ];
     }
 }

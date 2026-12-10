@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-
 /**
  * @mixin IdeHelperMessage
  */
@@ -19,6 +18,7 @@ class Message extends Model
     protected $guarded = ['id'];
 
     const array IMAGES_MIME_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+
     const array VIDEOS_MIME_TYPES = ['video/mp4', 'video/webm'];
 
     /**
@@ -30,11 +30,12 @@ class Message extends Model
     {
         return [
             'is_image' => 'boolean',
-            'is_video' => 'boolean'
+            'is_video' => 'boolean',
         ];
     }
 
-    public function user(): BelongsTo {
+    public function user(): BelongsTo
+    {
         return $this->belongsTo(User::class, 'user_id');
     }
 
@@ -58,5 +59,4 @@ class Message extends Model
             get: fn () => Parser::applyParsers($this->content, ['links'])
         );
     }
-
 }

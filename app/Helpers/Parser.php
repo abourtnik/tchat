@@ -8,7 +8,7 @@ class Parser
         'links' => 'parseLinks',
     ];
 
-    CONST array VALID_DOMAIN = [
+    const array VALID_DOMAIN = [
         'aero',
         'asia',
         'biz',
@@ -284,18 +284,16 @@ class Parser
         'yt',
         'za',
         'zm',
-        'zw'
+        'zw',
     ];
 
-
-    public static function applyParsers(string|null $string, array $parsers): string|null {
-
+    public static function applyParsers(?string $string, array $parsers): ?string
+    {
         $result = htmlspecialchars($string);
 
         foreach ($parsers as $parser) {
-
             if (!in_array($parser, array_keys(self::PARSERS))) {
-                throw new \Exception('Invalid parser :'. $parser);
+                throw new \Exception('Invalid parser :'.$parser);
             }
 
             $method = self::PARSERS[$parser];
@@ -306,8 +304,8 @@ class Parser
         return $result;
     }
 
-    private static function parseLinks(string $string): string|null {
-
+    private static function parseLinks(string $string): ?string
+    {
         $regex = '/(https?:\/\/)?([a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.('.implode('|', self::VALID_DOMAIN).')(:[0-9]{1,5})?(\/\S*)?)/im';
 
         return preg_replace($regex, '<a class="text-sky-500 underline" href="//${2}" target="_blank" title="$0" rel="external nofollow">$0</a>', $string);

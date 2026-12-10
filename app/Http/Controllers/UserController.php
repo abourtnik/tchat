@@ -20,5 +20,4 @@ class UserController extends Controller
             'username' => $user->username,
         ]);
     }
-
 }

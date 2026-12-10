@@ -27,13 +27,13 @@ class StoreMessageRequest extends FormRequest
                 'nullable',
                 'required_without:file',
                 'string',
-                'max:255'
+                'max:255',
             ],
             'file' => [
                 'required_without:content',
                 'file',
-                'max:10240'
-            ]
+                'max:10240',
+            ],
         ];
     }
 }

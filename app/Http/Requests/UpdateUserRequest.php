@@ -30,7 +30,7 @@ class UpdateUserRequest extends FormRequest
                 'string',
                 'max:50',
                 'min:1',
-                Rule::unique('users', 'username')->ignore(Auth::user())
+                Rule::unique('users', 'username')->ignore(Auth::user()),
             ],
         ];
     }

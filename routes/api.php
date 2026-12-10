@@ -1,13 +1,11 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\UserController;
-
 use App\Models\Message;
+use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth:sanctum')->group(function () {
-
     // MESSAGES
     Route::controller(MessageController::class)->prefix('messages')->name('messages.')->group(function () {
         Route::get('/', 'index')->name('index');
